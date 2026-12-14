@@ -121,6 +121,7 @@ export default function Catalog() {
     tituloAnuncio: normalizePropertyText(item.tituloAnuncio),
   }));
   const isLoading = propertiesQuery.isLoading;
+  const hasCatalogError = propertiesQuery.isError && propertiesQuery.data === undefined;
   const onOpenDetails = (property: Property) => setDetailsProperty(property as DetailProperty);
   const [, navigate] = useLocation();
   const [minInput, setMinInput] = useState(state.valorMin ? String(state.valorMin) : "");
@@ -374,12 +375,14 @@ export default function Catalog() {
       </section>
 
       {/* Resultado */}
-      <div className="mt-6 flex items-center justify-between">
-        <p className="text-[13px] text-[#40536a]" aria-live="polite">
-          <strong className="font-semibold text-[#102033]">{isLoading ? "…" : filtered.length}</strong>{" "}
-          {filtered.length === 1 ? "imóvel encontrado" : "imóveis encontrados"}
-        </p>
-      </div>
+      {!hasCatalogError && (
+        <div className="mt-6 flex items-center justify-between">
+          <p className="text-[13px] text-[#40536a]" aria-live="polite">
+            <strong className="font-semibold text-[#102033]">{isLoading ? "…" : filtered.length}</strong>{" "}
+            {filtered.length === 1 ? "imóvel encontrado" : "imóveis encontrados"}
+          </p>
+        </div>
+      )}
 
       {isLoading ? (
         <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -394,6 +397,21 @@ export default function Catalog() {
               </div>
             </div>
           ))}
+        </div>
+      ) : hasCatalogError ? (
+        <div className="mt-6 rounded-[22px] border border-[#f0d8d8] bg-white px-6 py-10 text-center">
+          <div role="alert">
+            <h2 className="text-[18px] font-semibold text-[#102033]">Não foi possível carregar o catálogo</h2>
+            <p className="mt-2 text-[13px] text-[#616e81]">Tente novamente. Seus filtros serão mantidos.</p>
+          </div>
+          <Button
+            type="button"
+            onClick={() => void propertiesQuery.refetch()}
+            disabled={propertiesQuery.isFetching}
+            className="mt-5 rounded-xl bg-[#0b1f3a] text-[12px] font-semibold text-white hover:bg-[#12345a]"
+          >
+            Tentar novamente
+          </Button>
         </div>
       ) : filtered.length === 0 ? (
         <div className="mt-4 flex flex-col items-center rounded-[22px] border border-dashed border-[#d8e1ea] bg-[#fbfcfe] px-6 py-14 text-center">

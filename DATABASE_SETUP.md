@@ -17,8 +17,8 @@ Preencha pelo menos `DATABASE_URL`, `JWT_SECRET` e as chaves dos serviços usado
 Depois de configurar `DATABASE_URL`, execute:
 
 ```bash
-npm install
-npm run db:push
+pnpm install --frozen-lockfile
+pnpm db:push
 ```
 
 O comando gera e aplica migrações Drizzle. A migração `drizzle/0004_abnormal_wendigo.sql` adiciona índices, chaves estrangeiras, unicidades de negócio e índices de ordenação.
@@ -34,9 +34,9 @@ A meta de 5.000 usuários simultâneos não significa 5.000 conexões no banco. 
 ## Verificações locais
 
 ```bash
-npm run check
-npm test -- --run
-npm run build
+pnpm check
+pnpm test
+pnpm build
 ```
 
 O modo demo é permitido durante desenvolvimento e testes. Em `NODE_ENV=production`, uma indisponibilidade do banco não é mascarada por imóveis demonstrativos: a aplicação retorna erro controlado para que o problema seja observável.
